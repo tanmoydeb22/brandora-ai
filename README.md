@@ -77,18 +77,48 @@ Copy `.env.example` into `server/.env` and `client/.env`. **Never place secret k
 
 ## Installation & Running Locally
 
+### Prerequisites
+- **Node.js** v18+ (v20+ recommended)
+- **MySQL 8.0** running locally (MySQL Server or XAMPP MySQL)
+- **Google Gemini API Key** (get one at [Google AI Studio](https://aistudio.google.com))
+
+### Quick Start
+
 ```bash
-# 1. Install all dependencies (root, server, client)
+# 1. Clone the repository
+git clone https://github.com/tanmoydeb22/brandora-ai.git
+cd brandora-ai
+
+# 2. Install all dependencies (root, server, and client)
 npm run install:all
 
-# 2. Configure server/.env (DB credentials, JWT_SECRET, GEMINI_API_KEY)
+# 3. Create local .env files from the templates
+cp server/.env.example server/.env
+cp client/.env.example client/.env
+```
 
-# 3. Run MySQL migration
+On Windows PowerShell, step 3 is:
+```powershell
+Copy-Item server\.env.example server\.env
+Copy-Item client\.env.example client\.env
+```
+
+Open `server/.env` and fill in your local values:
+- `GEMINI_API_KEY` — your Google Gemini API key
+- `DB_USER` / `DB_PASSWORD` — your local MySQL credentials *(for default XAMPP MySQL, leave `DB_PASSWORD=` empty)*
+- `JWT_SECRET` — any strong 32+ character random string
+
+Then initialize the MySQL database and start both servers:
+
+```bash
+# 4. Create the brandora_ai database and all tables automatically
 npm run db:migrate
 
-# 4. Start both Express API (port 5000) and Vite client (port 5173)
+# 5. Start both Express API (port 5000) and Vite client (port 5173)
 npm run dev
 ```
+
+Open **http://localhost:5173** in your browser, click **Get Started** to create an account, configure your Brand Profile, add a product, and generate campaigns. You can check backend readiness anytime at **http://localhost:5000/api/health**.
 
 ### Verification Commands
 
