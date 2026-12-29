@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #f8f7fc;
+  --bg-surface: #ffffff;
+  --bg-dark: #11101c;
+  --bg-deep-purple: #171329;
+  --brand-primary: #635bff;
+  --accent-violet: #8b5cf6;
+  --accent-magenta: #d946ef;
+  --text-primary: #242137;
+  --text-secondary: #77738b;
+  --border-subtle: #e9e6f1;
+  --status-success: #16a34a;
+  --status-warning: #f59e0b;
+  --status-error: #ef4444;
+}
+
+.dark {
+  --bg-primary: #11101c;
+  --bg-surface: #171329;
+  --text-primary: #f5f4fa;
+  --text-secondary: #a5a0bd;
+  --border-subtle: #2a2545;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .text-gradient-brand {
+    background: linear-gradient(135deg, #635bff 0%, #8b5cf6 55%, #d946ef 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .surface-card {
+    @apply bg-white dark:bg-[#171329] border border-[#E9E6F1] dark:border-[#2A2545] rounded-card shadow-card;
+  }
+
+  .surface-dark-creative {
+    @apply bg-gradient-to-br from-[#171329] to-[#11101C] text-white border border-white/10;
+  }
+}
+
+/* Print optimization for campaign export */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #242137 !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}
